@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A bilingual digital exhibition exploring six influential personalities and their connections with Sanskrit, India and intellectual history.">
+<title>विश्व-विख्यात-विद्वांसः | Sanskrit Intellectual Heritage</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#28170e; --deep:#2d1a10; --deep2:#1b0f09; --brown:#6d4527;
+  --gold:#b8893d; --gold2:#d8b46a; --cream:#f4e7c5; --paper:#ead5a7;
+  --paper2:#f8efd7; --red:#7c2e26; --muted:#7c684e;
+  --shadow:rgba(38,20,8,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 15% 20%,rgba(184,137,61,.12),transparent 28%),
+    radial-gradient(circle at 85% 75%,rgba(124,46,38,.08),transparent 30%),
+    var(--paper);
+  color:var(--ink); font-family:"Playfair Display",Georgia,serif; overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:100;
+  background:repeating-linear-gradient(0deg,rgba(60,30,10,.09) 0 1px,transparent 1px 4px);
+}
+button,a{font:inherit}
+button{cursor:pointer}
+nav{
+  position:fixed;top:0;left:0;width:100%;height:70px;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;padding:0 6%;
+  background:rgba(42,23,14,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(216,180,106,.4);
+}
+.logo{color:var(--gold2);font-family:"Noto Sans Devanagari";font-size:1.05rem;letter-spacing:1px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:#f5e6c4;text-decoration:none;font-size:.75rem;letter-spacing:1.5px;transition:.25s}
+.nav-links a:hover{color:var(--gold2)}
+.lang-btn{
+  border:1px solid var(--gold);background:transparent;color:var(--gold2);
+  padding:7px 13px;border-radius:20px
+}
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:120px 20px 80px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at center,rgba(255,241,201,.72),transparent 46%),
+             linear-gradient(135deg,#d9bd7c,#f3e5bd 35%,#d8ba76);
+}
+.hero::before{
+  content:"";position:absolute;width:620px;height:620px;border:1px solid rgba(104,66,30,.25);
+  border-radius:50%;box-shadow:0 0 0 20px rgba(104,66,30,.04),0 0 0 50px rgba(104,66,30,.03);
+  animation:rotate 45s linear infinite;
+}
+.hero::after{
+  content:"ॐ";position:absolute;font-family:"Noto Sans Devanagari";font-size:28rem;
+  color:rgba(80,44,20,.035);z-index:0
+}
+.hero-content{position:relative;z-index:2;max-width:980px}
+.eyebrow{font-family:"Cinzel";letter-spacing:4px;font-size:.75rem;color:var(--red);margin-bottom:22px}
+.hero h1{font-family:"Noto Sans Devanagari";font-size:clamp(2.6rem,7vw,6.4rem);line-height:1.15;color:#392014;text-shadow:2px 2px 0 rgba(255,255,255,.3)}
+.hero h2{margin-top:14px;font-family:"Cinzel";font-size:clamp(1rem,2vw,1.65rem);letter-spacing:3px}
+.hero-description{max-width:700px;margin:28px auto;font-size:1.02rem;line-height:1.85}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 24px;border:1px solid var(--brown);text-decoration:none;font-family:"Cinzel";font-size:.72rem;transition:.3s}
+.btn-primary{background:var(--brown);color:var(--cream)} .btn-secondary{background:transparent;color:var(--brown)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px var(--shadow)}
+section{padding:105px 7%}
+.section-heading{text-align:center;margin-bottom:60px}
+.section-heading small{color:var(--red);letter-spacing:4px;font-family:"Cinzel";font-size:.72rem}
+.section-heading h2{font-family:"Noto Sans Devanagari";font-size:clamp(2rem,5vw,3.8rem);margin:8px 0}
+.section-heading p{max-width:680px;margin:auto;line-height:1.8;color:inherit;opacity:.85}
+
+.intro{background:var(--deep);color:#ead7ad}
+.intro-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.intro h3{font-family:"Noto Sans Devanagari";font-size:2rem;margin-bottom:18px}
+.intro p{line-height:2;opacity:.9}
+.manuscript{padding:45px;border:1px solid var(--gold);position:relative;background:linear-gradient(145deg,rgba(216,180,106,.15),rgba(255,255,255,.03))}
+.manuscript:before,.manuscript:after{content:"❦";position:absolute;font-size:32px;color:var(--gold)}
+.manuscript:before{top:9px;left:14px}.manuscript:after{bottom:9px;right:14px}
+.sanskrit-large{font-family:"Noto Sans Devanagari";font-size:2.05rem;line-height:1.8;text-align:center}
+
+.people-section{background:radial-gradient(circle at center,rgba(255,255,255,.34),transparent 60%)}
+.people-grid{max-width:1250px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.person-card{
+  position:relative;display:flex;flex-direction:column;min-height:500px;padding:25px 22px 22px;
+  background:linear-gradient(145deg,#f8efd7,#e4c98e);border:1px solid #9b7136;
+  transition:.45s;overflow:hidden;box-shadow:0 15px 35px rgba(60,35,15,.15)
+}
+.person-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(109,69,39,.4);pointer-events:none}
+.person-card:hover{transform:translateY(-10px) rotate(-.25deg);box-shadow:0 28px 48px rgba(60,35,15,.25)}
+.person-number{position:absolute;top:16px;right:20px;font-family:"Cinzel";color:var(--gold);font-size:.75rem}
+.person-symbol{position:absolute;top:14px;left:18px;color:var(--gold);font-size:1.1rem}
+.portrait{
+  width:175px;height:190px;margin:18px auto 20px;overflow:hidden;position:relative;
+  border:6px double #a97832;border-radius:7px;background:#4a2b18;
+  box-shadow:0 0 0 8px rgba(184,137,61,.1),0 12px 24px rgba(50,25,5,.2)
+}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) contrast(1.05) saturate(.9)}
+.person-card h3{text-align:center;font-family:"Cinzel";font-size:1.05rem;line-height:1.35}
+.sanskrit-name{text-align:center;font-family:"Noto Sans Devanagari";color:var(--red);margin:7px 0;font-size:.92rem}
+.dates{text-align:center;font-size:.78rem;opacity:.72}
+.role{text-align:center;margin:12px 0 14px;font-size:.82rem}
+.card-intro{text-align:center;font-size:.76rem;line-height:1.6;color:#654c31;max-width:270px;margin:auto}
+.card-actions{margin-top:auto;display:flex;justify-content:center;gap:8px;padding-top:18px}
+.action-btn{
+  padding:8px 11px;border:1px solid var(--brown);font-family:"Cinzel";font-size:.62rem;
+  transition:.25s
+}
+.watch-btn{background:var(--deep);color:var(--gold2)} .archive-btn{background:transparent;color:var(--brown)}
+.action-btn:hover{transform:translateY(-2px);box-shadow:0 5px 12px var(--shadow)}
+
+.timeline-section{background:var(--deep);color:#ead7ad}
+.timeline{max-width:1100px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--gold)}
+.timeline-item{width:50%;padding:25px 50px;position:relative;cursor:pointer;transition:.3s}
+.timeline-item:nth-child(odd){text-align:right}.timeline-item:nth-child(even){margin-left:50%}
+.timeline-dot{position:absolute;width:15px;height:15px;background:var(--gold);border:4px solid var(--deep);border-radius:50%;top:35px}
+.timeline-item:nth-child(odd) .timeline-dot{right:-7px}.timeline-item:nth-child(even) .timeline-dot{left:-7px}
+.timeline-year{font-family:"Cinzel";color:var(--gold2);font-size:1.35rem}
+.timeline-name{margin:7px 0;font-family:"Cinzel";font-size:.95rem}.timeline-text{opacity:.72;line-height:1.6;font-size:.82rem}
+.timeline-item:hover{transform:scale(1.015)} .timeline-item.active .timeline-dot{box-shadow:0 0 0 7px rgba(216,180,106,.14)}
+
+.quotes{background:#eee0bd}
+.quote-box{max-width:1000px;margin:auto;padding:65px;text-align:center;border:1px solid var(--gold);background:rgba(255,248,224,.4)}
+.quote-mark{font-family:Georgia;font-size:6rem;line-height:.5;color:var(--gold);opacity:.5}
+.quote-text{font-size:1.55rem;line-height:1.8;margin:25px 0}
+.quote-sanskrit{font-family:"Noto Sans Devanagari";color:var(--red);font-size:1.18rem;line-height:1.8}
+.quote-source{margin-top:20px;font-family:"Cinzel";font-size:.72rem;letter-spacing:2px}
+
+.philosophy{text-align:center;background:linear-gradient(rgba(44,25,15,.95),rgba(44,25,15,.95));color:#ead7ad}
+.om{font-family:"Noto Sans Devanagari";font-size:5.5rem;color:var(--gold)}
+.philosophy h2{font-family:"Noto Sans Devanagari";font-size:2.7rem;margin:8px}
+.philosophy p{max-width:700px;margin:auto;line-height:2}
+footer{background:var(--deep2);color:#bda77b;padding:42px 20px;text-align:center;font-size:.78rem}
+.footer-sanskrit{font-family:"Noto Sans Devanagari";font-size:1.2rem;margin-bottom:10px}
+
+.modal,.video-modal{
+  position:fixed;inset:0;background:rgba(20,10,5,.84);display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:3000;backdrop-filter:blur(8px)
+}
+.modal.active,.video-modal.active{display:flex}
+.modal-content{
+  width:min(1050px,100%);max-height:92vh;overflow-y:auto;background:linear-gradient(145deg,#f7ecd0,#dfc68b);
+  padding:40px;border:2px solid var(--gold);position:relative;animation:modalIn .35s ease
+}
+.close,.video-close{
+  position:absolute;top:10px;right:16px;border:none;background:none;font-size:2rem;color:var(--brown);z-index:3
+}
+.profile-top{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:center}
+.profile-photo{width:200px;height:225px;border:7px double var(--gold);border-radius:8px;overflow:hidden;box-shadow:0 12px 25px var(--shadow)}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.modal-header{text-align:left}
+.modal-header h2{font-family:"Cinzel";font-size:2rem;line-height:1.3}
+.modal-header .sanskrit{font-family:"Noto Sans Devanagari";color:var(--red);margin:8px 0}
+.modal-header .years{font-family:"Cinzel";font-size:.82rem;color:var(--muted)}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.modal-info{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:35px 0}
+.info-box{padding:16px;background:rgba(255,255,255,.25);border:1px solid rgba(109,69,39,.3);text-align:center}
+.info-box small{display:block;font-family:"Cinzel";font-size:.58rem;color:var(--red);margin-bottom:7px}
+.modal-section{margin-top:30px}.modal-section h3{font-family:"Cinzel";color:var(--red);border-bottom:1px solid rgba(109,69,39,.3);padding-bottom:8px;margin-bottom:14px}
+.modal-section p{line-height:1.9;font-size:.94rem}
+.bilingual-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lang-panel{background:rgba(255,255,255,.23);border:1px solid rgba(109,69,39,.25);padding:20px}
+.lang-panel h4{font-family:"Cinzel";font-size:.7rem;letter-spacing:1px;color:var(--red);margin-bottom:10px}
+.sanskrit-block{font-family:"Noto Sans Devanagari";font-size:1rem;line-height:2;background:rgba(255,255,255,.2);padding:18px}
+.achievement-list{padding-left:20px;line-height:1.9;font-size:.9rem}
+.video-container{width:min(1000px,100%);background:#21120b;border:1px solid var(--gold);padding:25px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.video-container video{width:100%;max-height:70vh;display:block;background:#000}
+.video-title{color:var(--gold2);font-family:"Cinzel";text-align:center;font-size:1.25rem;margin-bottom:15px}
+.video-note{color:#cdb98c;text-align:center;line-height:1.7;margin-top:15px;font-size:.8rem}
+.video-close{color:var(--gold2);background:#3a2114;border:1px solid var(--gold);border-radius:50%;width:38px;height:38px;line-height:30px}
+.no-video{
+  padding:55px 20px;text-align:center;border:1px dashed rgba(216,180,106,.55);
+  color:#d8c49b;background:rgba(255,255,255,.03)
+}
+.no-video strong{display:block;color:var(--gold2);font-family:"Cinzel";margin-bottom:8px}
+.youtube-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(216,180,106,.45);
+}
+
+.youtube-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+#videoStage video {
+    width: 100%;
+    max-height: 70vh;
+    display: block;
+    background: #000;
+}
+@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+@media(max-width:900px){
+  .nav-links{display:none}.people-grid{grid-template-columns:1fr 1fr}.intro-grid{grid-template-columns:1fr}
+  .profile-top{grid-template-columns:160px 1fr}.profile-photo{width:155px;height:185px}
+  .modal-info{grid-template-columns:1fr 1fr}.timeline:before{left:10px}
+  .timeline-item,.timeline-item:nth-child(even){width:100%;margin-left:0;padding-left:45px;text-align:left}
+  .timeline-item:nth-child(odd) .timeline-dot,.timeline-item:nth-child(even) .timeline-dot{left:2px;right:auto}
+}
+@media(max-width:600px){
+  section{padding:75px 5%}.people-grid{grid-template-columns:1fr}.hero:before{width:400px;height:400px}
+  .sanskrit-large{font-size:1.55rem}.manuscript{padding:35px 20px}.quote-box{padding:40px 20px}
+  .quote-text{font-size:1.2rem}.modal-content{padding:28px 18px}.modal-info{grid-template-columns:1fr}
+  .bilingual-grid{grid-template-columns:1fr}.profile-top{grid-template-columns:1fr;text-align:center}
+  .profile-photo{margin:auto}.modal-header{text-align:center}.profile-actions{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="logo">संस्कृतम्</div>
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#scholars">SCHOLARS</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#quotes">QUOTES</a>
+  </div>
+  <button class="lang-btn" onclick="toggleLanguage()">संस्कृतम् / EN</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">A DIGITAL ARCHIVE OF KNOWLEDGE</div>
+    <h1>विश्व-विख्यात-विद्वांसः</h1>
+    <h2 id="heroTitle">WORLD INTELLECTUALS EXALT SANSKRIT</h2>
+    <p class="hero-description" id="heroDescription">
+      Discover the lives, ideas and achievements of remarkable thinkers whose intellectual journeys
+      crossed paths with Sanskrit, India and its ancient knowledge traditions.
+    </p>
+    <div class="hero-buttons">
+      <a href="#scholars" class="btn btn-primary">EXPLORE THE SCHOLARS</a>
+      <a href="#timeline" class="btn btn-secondary">WALK THROUGH TIME</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="intro-grid">
+    <div>
+      <h3>ज्ञानस्य न सीमा अस्ति</h3>
+      <p>
+        Sanskrit is more than an ancient language. It carries centuries of philosophy, literature,
+        mathematics, science, spirituality and intellectual inquiry.
+        <br><br>
+        This digital exhibition explores six personalities and their different relationships with
+        Sanskrit, Indian thought, science, literature and civilization.
+      </p>
+    </div>
+    <div class="manuscript">
+      <div class="sanskrit-large">
+        विद्या ददाति विनयं<br>
+        विनयाद् याति पात्रताम् ।<br>
+        पात्रत्वाद् धनमाप्नोति<br>
+        धनाद् धर्मं ततः सुखम् ॥
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="people-section" id="scholars">
+  <div class="section-heading">
+    <small>THE SIX JOURNEYS</small>
+    <h2>महान् विद्वांसः</h2>
+    <p>Six personalities. Six journeys. One exhibition connecting scholarship, India and the world.</p>
+  </div>
+  <div class="people-grid" id="peopleGrid"></div>
+</section>
+
+<section class="timeline-section" id="timeline">
+  <div class="section-heading">
+    <small>FROM THE 18TH TO THE 21ST CENTURY</small>
+    <h2>काल-यात्रा</h2>
+    <p>Follow the lives of the six personalities and the milestones that shaped their intellectual legacies.</p>
+  </div>
+  <div class="timeline" id="timelineContainer"></div>
+</section>
+
+<section class="quotes" id="quotes">
+  <div class="section-heading">
+    <small>WORDS THAT SURVIVED TIME</small>
+    <h2>अमर-वचनानि</h2>
+  </div>
+  <div class="quote-box">
+    <div class="quote-mark">“</div>
+    <div class="quote-text">The Sanskrit language, whatever be its antiquity, is of a wonderful structure.</div>
+    <div class="quote-sanskrit">संस्कृतभाषा यद्यपि प्राचीना अस्ति, तथापि तस्याः रचना अद्भुतैव अस्ति।</div>
+    <div class="quote-source">— SIR WILLIAM JONES</div>
+    <p style="margin-top:14px;font-size:.68rem;opacity:.65">Featured quotation; verify the exact historical wording/source before publication.</p>
+  </div>
+</section>
+
+<section class="philosophy">
+  <div class="om">ॐ</div>
+  <h2>एकं ज्ञानम् — अनेकाः यात्राः</h2>
+  <p>
+    Knowledge travels across languages, civilizations and generations.
+    <br><br>
+    The story of Sanskrit is therefore not only the story of a language — it is a story of ideas
+    that travelled across time.
+  </p>
+</section>
+
+<footer>
+  <div class="footer-sanskrit">ज्ञानं परमं बलम्</div>
+  <p>A digital tribute to scholarship, knowledge and Sanskrit.</p>
+  <br>
+  <p>© 2026 Sanskrit Intellectual Heritage</p>
+</footer>
+
+<div class="modal" id="personModal" aria-hidden="true">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+  <div class="video-container">
+    <button class="video-close" onclick="closeVideo()" aria-label="Close video">×</button>
+    <div class="video-title" id="videoTitle"></div>
+    <div id="videoStage"></div>
+    <div class="video-note">
+      Place your own licensed/public-domain video in the <b>videos</b> folder using the filename shown in the project.
+    </div>
+  </div>
+</div>
+
+<script>
+const people = [
+{
+ id:1, name:"Sir William Jones", sanskritName:"सर् विलियम् जोन्सः", years:"1746 — 1794",
+ born:"28 September 1746", birthplace:"London, England", died:"27 April 1794",
+ profession:"Philologist • Jurist • Orientalist", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Sir_William_Jones_%281746%E2%80%931794%29.jpg/960px-Sir_William_Jones_%281746%E2%80%931794%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260719055934", video:"jc3nhxeztvo?si=yNYBzpAC_Q9uEcio", videoType:"youtube",
+ short:"A pioneering European scholar of Indian languages, literature and law.",
+ biography:"Sir William Jones was an English philologist, jurist and Orientalist. He became one of the most important early European scholars of Sanskrit and Indian literature. In Calcutta he founded the Asiatic Society in 1784 and pursued comparative studies of Sanskrit, Greek and Latin, helping stimulate the development of comparative linguistics.",
+ sanskritBiography:"सर् विलियम् जोन्सः आङ्ग्लदेशीयः भाषाशास्त्रज्ञः, न्यायविद्, प्राच्यविद्याविशारदश्च आसीत्। सः संस्कृतभाषायाः भारतीयसाहित्यस्य च प्रारम्भिकेषु पाश्चात्त्य-अध्येतृषु प्रमुखः आसीत्। १७८४ तमे वर्षे कलकत्तानगरे एशियाटिक् सोसाइटी संस्थां स्थापितवान्। संस्कृतस्य ग्रीक्-लाटिन्-भाषाभ्यां तुलनात्मकाध्ययनं भाषाशास्त्रस्य विकासे महत्त्वपूर्णम् अभवत्।",
+ connection:"Jones learned Sanskrit in India and translated/studied Indian texts. His work helped introduce systematic European study of Sanskrit and Indian intellectual traditions.",
+ connectionSanskrit:"जोन्सः भारते संस्कृतम् अधीतवान् तथा भारतीयग्रन्थानां अध्ययनं अनुवादं च कृतवान्। तस्य कार्येण संस्कृतस्य भारतीयज्ञानपरम्परायाश्च पाश्चात्त्येषु व्यवस्थितम् अध्ययनम् अभिवर्धितम्।",
+ education:"University of Oxford; later a distinguished career in law and scholarship.",
+ achievements:["Founded the Asiatic Society in Calcutta in 1784","Studied Sanskrit and Indian literature","Contributed to comparative linguistics","Translated and researched important Indian texts"],
+ achievementsSanskrit:["१७८४ तमे वर्षे कलकत्तानगरे एशियाटिक् सोसाइटी संस्थां स्थापितवान्।","संस्कृतभाषायाः भारतीयसाहित्यस्य च अध्ययनम् अकरोत्।","तुलनात्मकभाषाशास्त्रस्य विकासे योगदानम् अकरोत्।","भारतीयग्रन्थानां अनुवादे अनुसन्धानकार्ये च योगदानम् अकरोत्।"],
+ works:["Translations and studies of Indian literary works","Discourse on the Hindus","Research concerning Sanskrit, Persian and Indian law"]
+},
+{
+ id:2, name:"Friedrich Max Müller", sanskritName:"फ्रेडरिक् मैक्स् मूलरः", years:"1823 — 1900",
+ born:"6 December 1823", birthplace:"Dessau, Germany", died:"28 October 1900",
+ profession:"Sanskritist • Philologist • Scholar of Religion", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Max_Muller.jpg/500px-Max_Muller.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20150411154035", video:"RpH8JRsWBc0?si=KQKXLnxr39NBhKym", videoType:"youtube",
+ short:"A major nineteenth-century European Sanskritist and editor of Vedic texts.",
+ biography:"Friedrich Max Müller was a German-born philologist who spent much of his scholarly career in Oxford. He became a major nineteenth-century European Sanskritist, working extensively on Vedic literature, comparative philology and the study of religion. His edition of the Rig Veda was one of the major scholarly projects associated with his career.",
+ sanskritBiography:"फ्रेडरिक् मैक्स् मूलरः जर्मनीदेशे जातः प्रसिद्धः भाषाशास्त्रज्ञः आसीत्, यः आक्स्फर्ड्-नगरे दीर्घकालं विद्वत्कार्यम् अकरोत्। सः संस्कृतभाषायाः वैदिकवाङ्मयस्य तुलनात्मकभाषाशास्त्रस्य धर्माध्ययनस्य च प्रमुखः अध्येता आसीत्। ऋग्वेदस्य सम्पादनं तस्य विद्वत्कार्यस्य महत्त्वपूर्णम् अङ्गम् आसीत्।",
+ connection:"His scholarship focused heavily on Sanskrit and Vedic literature, especially the Rig Veda, and helped make Indian textual traditions central to nineteenth-century comparative scholarship.",
+ connectionSanskrit:"तस्य विद्वत्कार्यस्य केन्द्रे संस्कृतभाषा वैदिकवाङ्मयं च आसीत्। विशेषतः ऋग्वेदस्य अध्ययनसम्पादनयोः तस्य महत्त्वपूर्णं योगदानम् आसीत्।",
+ education:"Leipzig University; later worked and taught at Oxford.",
+ achievements:["Major European scholar of Sanskrit and Vedic literature","Produced a major scholarly edition of the Rig Veda","Contributed to comparative philology","Contributed to comparative religion and the study of Indian texts"],
+ achievementsSanskrit:["संस्कृतस्य वैदिकवाङ्मयस्य च प्रमुखः पाश्चात्त्यविद्वान् आसीत्।","ऋग्वेदस्य महत्त्वपूर्णं सम्पादनकार्यं कृतवान्।","तुलनात्मकभाषाशास्त्रे योगदानम् अकरोत्।","तुलनात्मकधर्माध्ययने भारतीयग्रन्थानां अध्ययनं विकसितवान्।"],
+ works:["Rig-Veda editions","Introduction to the Science of Religion","Sacred Books of the East"]
+},
+{
+ id:3, name:"Swami Vivekananda", sanskritName:"स्वामी विवेकानन्दः", years:"1863 — 1902",
+ born:"12 January 1863", birthplace:"Calcutta, India", died:"4 July 1902",
+ profession:"Monk • Philosopher • Spiritual Teacher", image:"https://upload.wikimedia.org/wikipedia/commons/9/96/Swami_Vivekananda_photograph_February_1897.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20130914055739", video:"JDOBuSP-1DU?si=MPp-Yef3Zii18KNS", videoType:"youtube",
+ short:"A global interpreter of Vedanta, Yoga and Indian spiritual philosophy.",
+ biography:"Swami Vivekananda, born Narendranath Datta, was an Indian monk and philosopher who became one of the most influential interpreters of Vedanta and Yoga in the modern world. His address at the World's Parliament of Religions in Chicago in 1893 brought Indian spiritual philosophy to a broad international audience. He later founded the Ramakrishna Mission.",
+ sanskritBiography:"स्वामी विवेकानन्दः नरॆन्द्रनाथदत्तः इति नाम्ना जातः भारतीयः संन्यासी दार्शनिकश्च आसीत्। सः वेदान्तस्य योगस्य च आधुनिकविश्वे प्रभावशाली व्याख्याता अभवत्। १८९३ तमे वर्षे शिकागोनगरे विश्वधर्मसभायां तस्य भाषणेन भारतीयाध्यात्मिकदर्शनस्य वैश्विकपरिचयः अभवत्। अनन्तरं सः रामकृष्णमिशनस्य स्थापना अकरोत्।",
+ connection:"Vivekananda used Sanskrit philosophical vocabulary and classical Indian sources while presenting Vedanta and Yoga to modern audiences.",
+ connectionSanskrit:"विवेकानन्दः आधुनिकजनसमूहेभ्यः वेदान्तयोगयोः विचारान् संस्कृतपारिभाषिकशब्दैः भारतीयदर्शनग्रन्थैशच ব্যাখ্যাতবান্।",
+ education:"Scottish Church College, Calcutta; extensive study of Indian philosophy and Vedanta.",
+ achievements:["Spoke at the 1893 Parliament of the World's Religions","Spread Vedanta and Yoga internationally","Founded the Ramakrishna Mission","Wrote influential works on Raja Yoga, Karma Yoga, Bhakti Yoga and Jnana Yoga"],
+ achievementsSanskrit:["१८९३ तमे वर्षे विश्वधर्मसभायां भाषणम् अकरोत्।","वेदान्तयोगयोः वैश्विकप्रचारं कृतवान्।","रामकृष्णमिशनस्य स्थापना अकरोत्।","राजयोग-कर्मयोग-भक्तियोग-ज्ञानयोग-विषयकान् ग्रन्थान् लिखितवान्।"],
+ works:["Raja Yoga","Karma Yoga","Bhakti Yoga","Jnana Yoga"]
+},
+{
+ id:4, name:"Will Durant", sanskritName:"विल् ड्युरण्ट्", years:"1885 — 1981",
+ born:"5 November 1885", birthplace:"North Adams, Massachusetts, USA", died:"7 November 1981",
+ profession:"Historian • Philosopher • Writer", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ariel_and_Will_Durant.jpg/960px-Ariel_and_Will_Durant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", video:"bHMKX6wfeP0?si=crm3QzNrh4LDlLKh",videoType:"youtube",
+ short:"A historian whose writings placed Indian civilization within a global history of ideas.",
+ biography:"Will Durant was an American historian and philosopher best known for The Story of Civilization, written with Ariel Durant. He wrote extensively about world civilizations and devoted significant attention to India in The Story of Civilization and The Case for India. His work helped bring discussions of Indian history and intellectual traditions to a wide Western readership.",
+ sanskritBiography:"विल् ड्युरण्ट् अमेरिकादेशीयः इतिहासकारः दार्शनिकः लेखकश्च आसीत्। एरियल् ड्युरण्ट् सह लिखितः The Story of Civilization इति ग्रन्थसमूहः तस्य प्रसिद्धतमं कार्यम्। भारतस्य इतिहासस्य सभ्यतायाः दर्शनस्य च विषये सः लिखितवान्, विशेषतः The Case for India इति ग्रन्थे।",
+ connection:"Durant wrote about Indian civilization, philosophy and historical traditions, presenting India as an important part of the history of human civilization.",
+ connectionSanskrit:"ड्युरण्ट् भारतीयसभ्यतायाः दर्शनस्य इतिहासस्य च महत्त्वं प्रतिपादितवान्। तस्य लेखनेषु भारतस्य प्राचीनज्ञानपरम्परायाः चर्चा दृश्यते।",
+ education:"St. Peter's College, Jersey City; Columbia University and Columbia University studies.",
+ achievements:["Co-authored The Story of Civilization","Wrote The Case for India","Studied and compared world civilizations","Discussed Indian philosophy, history and civilization"],
+ achievementsSanskrit:["The Story of Civilization इति ग्रन्थसमूहे योगदानम् अकरोत्।","The Case for India इति ग्रन्थं लिखितवान्।","विश्वसभ्यतानां तुलनात्मकम् अध्ययनम् अकरोत्।","भारतीयदर्शनस्य इतिहासस्य सभ्यतायाश्च विषये लिखितवान्।"],
+ works:["The Story of Civilization","The Case for India","The Story of Philosophy"]
+},
+{
+ id:5, name:"J. Robert Oppenheimer", sanskritName:"जूलियस् रॉबर्ट् ओपेनहाइमरः", years:"1904 — 1967",
+ born:"22 April 1904", birthplace:"New York City, USA", died:"18 February 1967",
+ profession:"Theoretical Physicist", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Oppenheimer_Los_Alamos_portrait.jpg/500px-Oppenheimer_Los_Alamos_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20180916015459", videoType: "external",
+video: "https://iql1d0fbwuclekj5.public.blob.vercel-storage.com/oppenheimer.mp4",
+ short:"A leading twentieth-century physicist who studied Sanskrit and the Bhagavad Gita.",
+ biography:"J. Robert Oppenheimer was an American theoretical physicist and scientific director of the Los Alamos Laboratory during the Manhattan Project. Beyond physics, he studied Sanskrit with the linguist Arthur W. Ryder and read the Bhagavad Gita in Sanskrit. His engagement with the text became an enduring part of the story of his intellectual life.",
+ sanskritBiography:"जूलियस् रॉबर्ट् ओपेनहाइमरः अमेरिकादेशीयः प्रमुखः सैद्धान्तिकभौतिकशास्त्रज्ञः आसीत्। द्वितीयविश्वयुद्धकाले सः मैनहैटन-प्रकल्पस्य लॉस-अलामोस् प्रयोगशालायाः वैज्ञानिकनिदेशकः आसीत्। सः आर्थर् डब्ल्यू. राइडर् इत्यस्य मार्गदर्शने संस्कृतम् अधीतवान् तथा भगवद्गीतां संस्कृतेन पठितवान्।",
+ connection:"Oppenheimer's Sanskrit studies and reading of the Bhagavad Gita created a distinctive bridge between modern scientific life and classical Indian philosophical literature.",
+ connectionSanskrit:"ओपेनहाइमरस्य संस्कृताध्ययनं भगवद्गीतापठनं च आधुनिकवैज्ञानिकजीवनस्य भारतीयदर्शनपरम्परायाश्च रोचकं सम्बन्धं दर्शयति।",
+ education:"Harvard University; University of Cambridge; University of Göttingen.",
+ achievements:["Scientific director of Los Alamos Laboratory during the Manhattan Project","Major figure in twentieth-century theoretical physics","Studied Sanskrit with Arthur W. Ryder","Read and discussed the Bhagavad Gita"],
+ achievementsSanskrit:["मैनहैटन-प्रकल्पकाले लॉस-अलामोस् प्रयोगशालायाः वैज्ञानिकनिदेशकः आसीत्।","विंशतितमशतकस्य सैद्धान्तिकभौतिकशास्त्रे प्रमुखः वैज्ञानिकः आसीत्।","आर्थर् डब्ल्यू. राइडर् इत्यस्य समीपे संस्कृतम् अधीतवान्।","भगवद्गीतां पठितवान् तथा तस्याः विषये चिन्तितवान्।"],
+ works:["Science and the Common Understanding","Uncommon Sense","Lectures and writings in theoretical physics"]
+},
+{
+ id:6, name:"Dr. A. P. J. Abdul Kalam", sanskritName:"डॉ. ए. पी. जे. अब्दुल् कलामः", years:"1931 — 2015",
+ born:"15 October 1931", birthplace:"Rameswaram, Tamil Nadu, India", died:"27 July 2015",
+ profession:"Aerospace Scientist • Author • President", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/500px-A._P._J._Abdul_Kalam.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251029220312", video:"m3SHJeJ5zCQ?si=ZBhjE7IMCfNzPu9R", videoType:"youtube",
+ short:"A scientist, author and former President of India who inspired generations of students.",
+ biography:"Dr. A. P. J. Abdul Kalam was an Indian aerospace scientist, author and the 11th President of India. He played major roles in India's space and missile programmes and became widely admired for his emphasis on education, science and youth. His life connected scientific ambition with a broad interest in India's intellectual and cultural heritage.",
+ sanskritBiography:"डॉ. ए. पी. जे. अब्दुल् कलामः भारतस्य प्रसिद्धः वैमानिक-अन्तरिक्षवैज्ञानिकः लेखकः राष्ट्रपतिश्च आसीत्। भारतस्य अन्तरिक्षकार्यक्रमे क्षेपणास्त्रकार्यक्रमे च तस्य महत्त्वपूर्णं योगदानम् आसीत्। २००२ तमे वर्षे सः भारतस्य एकादशः राष्ट्रपतिः अभवत्। युवजनानां शिक्षायाः विज्ञानस्य च प्रोत्साहने तस्य विशेषः आग्रहः आसीत्।",
+ connection:"Kalam often spoke about India's scientific future while also drawing inspiration from India's cultural and philosophical heritage.",
+ connectionSanskrit:"कलामः भारतस्य वैज्ञानिकभविष्यस्य विषये वदन् भारतीयसंस्कृतेः दर्शनस्य च प्रेरणाम् अपि महत्त्वपूर्णां मन्यते स्म।",
+ education:"St. Joseph's College, Tiruchirappalli; Madras Institute of Technology.",
+ achievements:["Major contributor to India's space programme","Worked on India's missile development programmes","11th President of India, 2002–2007","Received the Bharat Ratna in 1997","Inspired generations of students through books and public addresses"],
+ achievementsSanskrit:["भारतस्य अन्तरिक्षकार्यक्रमे महत्त्वपूर्णं योगदानम् अकरोत्।","भारतीयक्षेपणास्त्रकार्यक्रमेषु कार्यं कृतवान्।","२००२–२००७ काले भारतस्य एकादशः राष्ट्रपतिः आसीत्।","१९९७ तमे वर्षे भारतरत्नेन सम्मानितः।","ग्रन्थैः भाषणैश्च असंख्ययुवानः प्रेरितवान्।"],
+ works:["Wings of Fire","India 2020","Ignited Minds","My Journey"]
+}
+];
+
+const peopleGrid = document.getElementById("peopleGrid");
+people.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="person-card";
+  card.innerHTML=`
+    <div class="person-number">0${p.id}</div>
+    <div class="person-symbol">❦</div>
+    <div class="portrait"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
+    <h3>${p.name}</h3>
+    <div class="sanskrit-name">${p.sanskritName}</div>
+    <div class="dates">${p.years}</div>
+    <div class="role">${p.profession}</div>
+    <div class="card-intro">${p.short}</div>
+    <div class="card-actions">
+      <button class="action-btn watch-btn" onclick="event.stopPropagation();openVideo(${p.id})">▶ WATCH STORY</button>
+      <button class="action-btn archive-btn" onclick="event.stopPropagation();openModal(${p.id})">ENTER ARCHIVE</button>
+    </div>`;
+  card.addEventListener("click",()=>openModal(p.id));
+  peopleGrid.appendChild(card);
+});
+
+const timelineData=[
+  {year:"1746",name:"Sir William Jones",text:"Birth of the scholar who became an important early European student of Sanskrit.",id:1},
+  {year:"1784",name:"Asiatic Society",text:"William Jones founded the Asiatic Society in Calcutta.",id:1},
+  {year:"1823",name:"Friedrich Max Müller",text:"Birth of the future Sanskritist and Vedic scholar.",id:2},
+  {year:"1863",name:"Swami Vivekananda",text:"Birth of Narendranath Datta, later known as Swami Vivekananda.",id:3},
+  {year:"1885",name:"Will Durant",text:"Birth of the historian who wrote about civilizations, including India.",id:4},
+  {year:"1904",name:"J. Robert Oppenheimer",text:"Birth of the physicist who later studied Sanskrit and the Bhagavad Gita.",id:5},
+  {year:"1931",name:"A. P. J. Abdul Kalam",text:"Birth of the scientist who became India's 11th President.",id:6},
+  {year:"2015",name:"End of an era",text:"A. P. J. Abdul Kalam died, leaving a legacy of science, education and inspiration.",id:6}
+];
+const timeline=document.getElementById("timelineContainer");
+timelineData.forEach((item,i)=>{
+  const div=document.createElement("div");
+  div.className="timeline-item";
+  div.id=`timeline-${item.id}-${i}`;
+  div.innerHTML=`
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">${item.year}</div>
+    <div class="timeline-name">${item.name}</div>
+    <div class="timeline-text">${item.text}</div>`;
+  div.addEventListener("click",()=>openModal(item.id));
+  timeline.appendChild(div);
+});
+
+const modal=document.getElementById("personModal");
+const modalBody=document.getElementById("modalBody");
+
+function openModal(id){
+  const p=people.find(x=>x.id===id);
+  if(!p)return;
+  modalBody.innerHTML=`
+    <div class="profile-top">
+      <div class="profile-photo"><img src="${p.image}" alt="${p.name}"></div>
+      <div class="modal-header">
+        <h2>${p.name}</h2>
+        <div class="sanskrit">${p.sanskritName}</div>
+        <div class="years">${p.years} · ${p.profession}</div>
+        <div class="profile-actions">
+          <button class="action-btn watch-btn" onclick="openVideo(${p.id})">▶ WATCH HIS/HER STORY</button>
+          <button class="action-btn archive-btn" onclick="focusTimeline(${p.id})">VIEW ON TIMELINE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-info">
+      <div class="info-box"><small>DATE OF BIRTH</small>${p.born}</div>
+      <div class="info-box"><small>BIRTHPLACE</small>${p.birthplace}</div>
+      <div class="info-box"><small>DATE OF DEATH</small>${p.died}</div>
+      <div class="info-box"><small>EDUCATION</small>${p.education}</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>BIOGRAPHY · जीवनचरितम्</h3>
+      <div class="bilingual-grid">
+        <div class="lang-panel"><h4>ENGLISH</h4><p>${p.biography}</p></div>
+        <div class="lang-panel"><h4>संस्कृतम्</h4><div class="sanskrit-block">${p.sanskritBiography}</div></div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>CONNECTION WITH SANSKRIT · संस्कृतसम्बन्धः</h3>
+      <div class="bilingual-grid">
+        <div class="lang-panel"><h4>ENGLISH</h4><p>${p.connection}</p></div>
+        <div class="lang-panel"><h4>संस्कृतम्</h4><div class="sanskrit-block">${p.connectionSanskrit}</div></div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>MAJOR ACHIEVEMENTS · प्रमुखाः उपलब्धयः</h3>
+      <div class="bilingual-grid">
+        <div class="lang-panel"><h4>ENGLISH</h4><ul class="achievement-list">${p.achievements.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div class="lang-panel"><h4>संस्कृतम्</h4><ul class="achievement-list">${p.achievementsSanskrit.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>IMPORTANT WORKS · प्रमुखकृतयः</h3>
+      <ul class="achievement-list">${p.works.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>`;
+  modal.classList.add("active"); modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+  modal.classList.remove("active"); modal.setAttribute("aria-hidden","true"); document.body.style.overflow="";
+}
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+
+const videoModal=document.getElementById("videoModal");
+const videoTitle=document.getElementById("videoTitle");
+const videoStage=document.getElementById("videoStage");
+
+function openVideo(id) {
+    const p = people.find(x => x.id === id);
+    if (!p) return;
+
+    videoTitle.textContent = p.name + " · " + p.years;
+
+    // ─────────────────────────────
+    // YOUTUBE VIDEO
+    // ─────────────────────────────
+    if (p.videoType === "youtube") {
+
+        videoStage.innerHTML = `
+            <div class="youtube-wrapper">
+                <iframe
+                    src="https://www.youtube.com/embed/${p.video}"
+                    title="${p.name} video"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        `;
+
+    }
+
+    // ─────────────────────────────
+    // EXTERNAL MP4 — VERCEL BLOB
+    // ─────────────────────────────
+    else if (p.videoType === "external") {
+
+        videoStage.innerHTML = `
+            <video
+                id="personVideo"
+                controls
+                playsinline
+                preload="metadata">
+                
+                <source src="${p.video}" type="video/mp4">
+
+                Your browser does not support HTML5 video.
+            </video>
+        `;
+
+    }
+
+    // ─────────────────────────────
+    // LOCAL MP4
+    // ─────────────────────────────
+    else {
+
+        videoStage.innerHTML = `
+            <video
+                id="personVideo"
+                controls
+                playsinline
+                preload="metadata">
+                
+                <source src="${p.video}" type="video/mp4">
+
+                Your browser does not support HTML5 video.
+            </video>
+
+            <div class="no-video" id="videoFallback">
+                <strong>VIDEO NOT FOUND</strong>
+                Place the video at:<br>
+                <code>${p.video}</code>
+            </div>
+        `;
+
+        const v = videoStage.querySelector("video");
+
+        v.addEventListener("error", () => {
+            const fallback = document.getElementById("videoFallback");
+
+            if (fallback) {
+                fallback.style.display = "block";
+            }
+        });
+    }
+
+    // ─────────────────────────────
+    // OPEN MODAL
+    // ─────────────────────────────
+    videoModal.classList.add("active");
+    videoModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+function closeVideo(){
+  const v=document.getElementById("personVideo"); if(v){v.pause();v.removeAttribute("src");v.load()}
+  videoModal.classList.remove("active"); videoModal.setAttribute("aria-hidden","true");
+  if(!modal.classList.contains("active"))document.body.style.overflow="";
+}
+videoModal.addEventListener("click",e=>{if(e.target===videoModal)closeVideo()});
+
+function focusTimeline(id){
+  closeModal();
+  const el=document.querySelector(`.timeline-item[id^="timeline-${id}-"]`);
+  if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("active");setTimeout(()=>el.classList.remove("active"),1800)}
+}
+
+let sanskritMode=false;
+function toggleLanguage(){
+  sanskritMode=!sanskritMode;
+  document.getElementById("heroTitle").textContent=sanskritMode?"संस्कृतस्य महिमा":"WORLD INTELLECTUALS EXALT SANSKRIT";
+  document.getElementById("heroDescription").textContent=sanskritMode
+    ?"संस्कृतभाषायाः भारतीयज्ञानपरम्परायाश्च वैश्विकप्रभावस्य अन्वेषणम्।"
+    :"Discover the lives, ideas and achievements of remarkable thinkers whose intellectual journeys crossed paths with Sanskrit, India and its ancient knowledge traditions.";
+  document.querySelector(".eyebrow").textContent=sanskritMode?"ज्ञानस्य डिजिटल्-संग्रहः":"A DIGITAL ARCHIVE OF KNOWLEDGE";
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeVideo();closeModal()}
+});
+</script>
+</body>
+</html>
